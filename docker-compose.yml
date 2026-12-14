@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3002}:3000"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/formulario
+    depends_on:
+      - mongo
+    restart: unless-stopped
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - datos:/data/db
+    restart: unless-stopped
+volumes:
+  datos:

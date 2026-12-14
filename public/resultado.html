@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido a la Comunidad Culé - FC Barcelona</title>
+
+    <link rel="stylesheet" href="estilos.css"> 
+  
+
+    <script defer src="script.js"></script>
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor barra-navegacion">
+            <a href="index.html" class="logotipo">
+                <img src="img/escudo.png" alt="Escudo FC Barcelona" class="escudo-barca">
+                FC BARCELONA
+            </a>
+            <nav class="menu-navegacion">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#beneficios">Beneficios</a></li>
+                    <li><a href="index.html#entradas">Entradas</a></li>
+                    <li><a href="index.html#tienda">Barça Store</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="seccion-resultado">
+        <div class="contenedor-resultado">
+            <div class="caja-formulario tarjeta-exito">
+                <span class="insignia">¡Registro completado!</span>
+                
+                <h1>¡Bienvenido, <span id="res-nombre" class="texto-resaltado"></span>!</h1>
+                
+                <p>Te has registrado correctamente en la mayor comunidad de aficionados del mundo.</p>
+
+                <div class="resumen-datos">
+                    <div class="dato-linea">
+                        <strong>Correo electrónico:</strong> 
+                        <span id="res-email" class="dato-valor"></span>
+                    </div>
+                    <div class="dato-linea final">
+                        <strong>País de residencia:</strong> 
+                        <span id="res-pais" class="dato-valor"></span>
+                    </div>
+                </div>
+
+                <a href="index.html" class="btn-enviar btn-volver">Volver al inicio</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>© 2026 FC Barcelona Landing Page de Iago López.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

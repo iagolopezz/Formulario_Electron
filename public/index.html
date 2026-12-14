@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Barcelona - Comunidad Culé</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor barra-navegacion">
+            <a href="index.html" class="logotipo">
+                <img src="img/escudo.png" alt="Escudo FC Barcelona" class="escudo-barca">
+                FC BARCELONA
+            </a>
+            <nav class="menu-navegacion">
+                <ul>
+                    <li><a href="index.html" class="activo">Inicio</a></li>
+                    <li><a href="index.html#beneficios">Beneficios</a></li>
+                    <li><a href="index.html#entradas">Entradas</a></li>
+                    <li><a href="index.html#tienda">Barça Store</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+        <div class="contenedor cuadrcula-principal">
+            
+            <!-- Columna Izquierda -->
+            <section class="columna-izquierda">
+                <span class="insignia">Més que un club</span>
+                <h1>Únete a la mayor comunidad de <span>aficionados culés</span></h1>
+                <p id="tienda" class="texto-introductorio">Regístrate hoy mismo para tener acceso prioritario a la preventa de entradas, sorteos de camisetas oficiales firmadas, contenido exclusivo detrás de las cámaras y un 10% de descuento en la Barça Store.</p>
+                
+                <div id="beneficios" class="beneficios">
+                    <div id="entradas" class="beneficio-tarjeta">
+                        <span class="icono">
+                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-2.268a2.5 2.5 0 0 0 0-4.564V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.168a2.5 2.5 0 0 0 0 4.564V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm9-9v2h2V9h-2Zm0 4v2h2v-2h-2Zm-4-4v2h2V9H9Zm0 4v2h2v-2H9Z"/></svg>
+                        </span>
+                        <div>
+                            <h3>Entradas garantizadas</h3>
+                            <p>Preventa exclusiva para grandes partidos de Liga y Champions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="beneficio-tarjeta">
+                        <span class="icono">
+                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="currentColor"><path d="M14.828 2.172a2 2 0 0 1 2.828 0l3.111 3.111a1 1 0 0 1-.133 1.517l-3.321 2.214A2 2 0 0 0 16.5 10.68V21a1 1 0 0 1-1 1H8.5a1 1 0 0 1-1-1V10.68a2 2 0 0 0-.813-1.666L4.366 6.8a1 1 0 0 1-.133-1.517l3.111-3.111a2 2 0 0 1 2.828 0L12 4.343l2.828-2.171Z"/></svg>
+                        </span>
+                        <div>
+                            <h3>Sorteos mensuales</h3>
+                            <p>Equipaciones oficiales firmadas por los jugadores del primer equipo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Columna Derecha -->
+            <aside class="columna-derecha">
+                <form id="form-registro" class="caja-formulario" action="resultado.html">
+    <h2>Crea tu cuenta Culé</h2>
+    <p>Forma parte de nuestra historia</p>
+
+    <div class="grupo-formulario">
+        <label for="nombre">Nombre completo</label>
+        <input maxlength="254" type="text" id="nombre" pattern=".*\S.*" required placeholder="Tu nombre"> 
+    </div>
+
+    <div class="grupo-formulario">
+        <label for="email">Correo electrónico</label>
+        <input maxlength="254" type="email" id="email" required placeholder="tu@email.com"> 
+    </div>
+
+    <div class="grupo-formulario">
+        <label for="pais">País de residencia</label>
+        <select id="pais" required>
+            <option value="">Selecciona tu país</option>
+            <option value="España">España</option>
+            <option value="México">México</option>
+            <option value="Argentina">Argentina</option>
+            <option value="Colombia">Colombia</option>
+            <option value="Estados Unidos">Estados Unidos</option>
+            <option value="Otro país">Otro país</option>
+        </select>
+    </div>
+
+    <div class="grupo-casilla">
+        <input type="checkbox" id="terminos" required>
+        <label for="terminos">Acepto la política de privacidad y los términos.</label>
+    </div>
+
+    <p id="error" role="alert" hidden></p>
+    <button type="submit" class="btn-enviar">Registrarme gratis</button>
+</form>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>© 2026 FC Barcelona Landing Page de Iago López.</p>
+        </div>
+    </footer>
+    <script defer src="script.js"></script>
+</body>
+</html>
