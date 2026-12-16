@@ -2,11 +2,29 @@ const express = require('express');
 const { MongoClient } = require('mongodb');
 const path = require('node:path');
 
+const { readFileSync } = require('node:fs');
+const { parseEnv } = require('node:util');
+
+function obtenerURI() {
+    if (process.env.MONGODB_URI) return process.env.MONGODB_URI;
+    try {
+        const env = parseEnv(readFileSync(path.join(__dirname, '.env'), 'utf8'));
+        if (env.MONGODB_URI) return env.MONGODB_URI;
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+    }
+    return 'mongodb://127.0.0.1:27017/formulario';
+}
+
 function iniciarServidor(puerto, host) {
-    const cliente = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/formulario', {
-        serverSelectionTimeoutMS: 5000
+    const uri = obtenerURI();
+    const cliente = new MongoClient(uri, {
+        serverSelectionTimeoutMS: 10000
     });
-    const registros = cliente.db().collection('registros');
+    // Atlas puede entregar la URI sin nombre de base.
+    const ruta = uri.split('?')[0].split('://')[1];
+    const base = /\/./.test(ruta) ? cliente.db() : cliente.db('formulario');
+    const registros = base.collection('registros', { writeConcern: { w: 'majority' } });
     const api = express();
     api.use(express.static(path.join(__dirname, 'public')));
     api.use(express.json({ limit: '8kb' }));

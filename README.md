@@ -1,6 +1,21 @@
 # Formulario Electron con MongoDB
 
-## Aplicación de escritorio
+## MongoDB Atlas
+
+En el archivo `.env` de la raíz, sustituye la línea comentada por
+`MONGODB_URI='URI_DE_ATLAS'`. Usa la conexión de **Connect → Drivers** con
+un usuario de base de datos que pueda escribir en la base elegida. Codifica
+los caracteres especiales de la contraseña en formato URL y permite la IP
+de salida del equipo en Atlas. Mantén la URI privada.
+
+Electron y Docker Compose usan esta configuración al arrancar. Si la URI
+omite la base, los documentos se guardan en `formulario.registros`.
+Si incluye una base, se usa su colección `registros`. Puedes comprobar los
+envíos en Data Explorer. Para escritorio con Atlas basta con `npm ci` y
+`npm start`. Para la web con Atlas usa `docker compose up -d --build --no-deps app`.
+Los datos guardados previamente en local no se migran automáticamente.
+
+## Aplicación de escritorio con MongoDB local
 
 Con Node.js 24 y Docker en ejecución, abre una terminal en este directorio.
 Si usas nvm, activa Node con `nvm use 24`.
